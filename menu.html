@@ -111,6 +111,11 @@ section>h2{border-block:3px double var(--stripe);padding:6px 0}
 .plat div{flex:1;min-width:0}.plat .script{font:400 22px Parisienne,Cardo,serif;color:var(--gold);margin:0}
 .plat h3{font:700 18px Cardo,serif}.plat p.d{margin:2px 0}
 .plat .foot{display:flex;justify-content:space-between;align-items:center}.plat .add{margin:0}
+/* surprise */
+article{scroll-margin-top:150px}
+article.picked{outline:1px solid var(--gold);outline-offset:8px;border-radius:6px;animation:pick 1.6s ease 2}@keyframes pick{50%{box-shadow:0 0 0 6px var(--soft)}}
+#spbar{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;z-index:5;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:italic 17px Cardo,serif;box-shadow:0 6px 20px #0006}#spbar[hidden]{display:none}#spbar>span{flex:1 1 100%}
+@media (prefers-reduced-motion:reduce){article.picked{animation:none}}
 #surprise{display:block;margin:16px auto 0;font:italic 16px Cardo,serif;border-style:double;border-width:3px;padding:6px 18px}
 .sub-fr{display:block;text-align:center;font:400 20px Parisienne,Cardo,serif;color:var(--gold);margin:4px 0 0}
 .pair{font:italic 13.5px Cardo,serif;color:var(--gold);margin-top:4px}
@@ -129,7 +134,7 @@ section>h2{border-block:3px double var(--stripe);padding:6px 0}
 <div id="main"><p>Loading the menu…</p></div>
 <footer>⚜ Maison Signature · V vegetarian · VG vegan<br>Allergen details are confirmed by our kitchen. Please still tell your server about any allergy before ordering.<br><a href="index.html" style="color:inherit">Maison home</a> · <a href="index.html#fleurs" style="color:inherit">Fleur ⚜ Paradis</a> · <a href="index.html#find" style="color:inherit">Find us</a></footer></main>
 <div class="stripes" aria-hidden="true"></div>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" hidden></div><div id="spbar" role="status" hidden></div>
 <button id="listbar" type="button" hidden></button>
 <div id="nudge" role="status" hidden></div>
 <div id="sheet" class="sheet" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
@@ -198,7 +203,7 @@ id('listbar').onclick=showList;
 function story(i){const box=id('box');box.textContent='';if(i.photo){const g=$('img');g.src=i.photo;g.alt=i.name;box.append(g)}box.append($('span','sub-fr','The story'),$('h2','',i.name),$('p','tale',i.story),btn('','Close',close));open()}
 function detail(i){const box=id('box');box.textContent='';const g=$('img');g.src=i.photo;g.alt=i.name;box.append(g,$('h2','',i.name));if(i.desc)box.append($('p','note',i.desc));box.append(btn('','Close',close));open()}
 function card(i,k,compact){
- const S=DATA.settings,big=S.largeCards&&!compact&&i.photo&&(i.favourite||(S.chefPicks&&i.chef)),a=$('article',(big?'big ':'')+(i.soldOut?'out':'')),t=$('div','t'),h=$('div','h');
+ const S=DATA.settings,big=S.largeCards&&!compact&&i.photo&&(i.favourite||(S.chefPicks&&i.chef)),a=$('article',(big?'big ':'')+(i.soldOut?'out':'')),t=$('div','t'),h=$('div','h');if(k)a.dataset.k=k;
  if(!compact){const g=$('img',i.photo?'':'ph');g.src=i.photo||'emblem.png';g.alt=i.photo?i.name:'';g.loading='lazy';if(i.photo)g.onclick=()=>detail(i);a.append(g)}
  if(S.chefPicks&&i.chef)t.append($('span','chef',"Chef's recommendation"));
  h.append($('h3','',i.name+(i.favourite?' ⚜':'')));if(!compact)h.append($('span','pr',i.price));t.append(h);
@@ -223,10 +228,12 @@ function special(){const box=id('plat');box.textContent='';const names=(DATA.spe
  t.append($('p','script',NOW.theme==='apero'?'Drink of the moment':"Today's special"),$('h3','',i.name));if(i.desc)t.append($('p','d',i.desc));
  if(i.allergens.length)t.append($('div','m','Contains '+i.allergens.join(', ')));f.append($('span','pr',i.price),addBtn(k,'+ My list'));t.append(f);c.append(g,t);box.append(c)}
 function surprise(){const pool=Object.keys(all).filter(k=>meta[k][0]===current&&usable(k)&&!['On the Side','Water'].includes(meta[k][1]));
- const box=id('box');box.textContent='';if(!pool.length){box.append($('h2','','Nothing to suggest'),$('p','note','Try removing a filter.'),btn('','Close',close));open();return}
- const k=pool[Math.floor(Math.random()*pool.length)],i=all[k];if(i.photo){const g=$('img');g.src=i.photo;g.alt=i.name;box.append(g)}
- box.append($('span','sub-fr','How about'),$('h2','',i.name));if(i.desc)box.append($('p','note',i.desc));
- box.append($('p','note',i.price+(i.allergens.length?' · Contains '+i.allergens.join(', '):'')));const r=$('p');r.style.textAlign='center';r.append(addBtn(k,'+ My list'),' ',btn('','Another',surprise),' ',btn('','Close',close));box.append(r);open()}
+ if(!pool.length){const n=id('nudge');toastMsg('Nothing to suggest. Try removing a filter.');return}
+ const k=pool[Math.floor(Math.random()*pool.length)],i=all[k],el=document.querySelector('article[data-k="'+k.replace(/"/g,'\\"')+'"]');
+ document.querySelectorAll('article.picked').forEach(x=>x.classList.remove('picked'));
+ if(el){el.classList.add('picked');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});setTimeout(()=>el.classList.remove('picked'),4200)}
+ const bar=id('spbar');bar.textContent='';bar.append($('span','',"How about "+i.name+"?"),addBtn(k,'+ My list'),btn('','Another',surprise),btn('','\u2715',()=>bar.hidden=true));bar.lastChild.setAttribute('aria-label','Close');bar.hidden=false;clearTimeout(window._spt);window._spt=setTimeout(()=>bar.hidden=true,9000)}
+function toastMsg(t){const x=id('toast');x.textContent=t;x.hidden=false;clearTimeout(window._tt);window._tt=setTimeout(()=>x.hidden=true,2200)}
 function show(mid){
  const m=DATA.menus.find(x=>x.id===mid)||DATA.menus[0],main=id('main'),jump=id('jump');main.textContent='';jump.textContent='';current=m.id;
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===m.id));
