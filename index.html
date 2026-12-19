@@ -60,7 +60,7 @@ h2.sec{font-size:23px;margin:32px 0 8px;border-block:3px double #a3ab78;padding:
 .lead{font:italic 17px Cardo,serif;color:var(--mute);margin:6px 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .card h3{font-size:19px}.card p{margin:5px 0}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.areah{font:italic 400 22px "Cormorant Garamond",Cardo,serif;margin:18px 0 10px;text-align:left}.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pick{border:2px solid transparent;background:var(--card);border-radius:14px;padding:0 0 8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .pick img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:6px}.pick b{display:block;font:400 17px Cardo,serif}.pick span{display:block;font-size:12px;color:var(--mute);padding:0 6px}
 .pick[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
@@ -228,6 +228,17 @@ h2.sec{border-block:0;color:#d8b878;font-family:"Cormorant Garamond",Cardo,serif
 #drawer a{opacity:0;transform:translateY(-4px);transition:opacity .4s ease,transform .4s ease,background .3s}
 #drawer.open a{opacity:1;transform:none}#drawer.open a:nth-child(2){transition-delay:.05s}#drawer.open a:nth-child(3){transition-delay:.1s}#drawer.open a:nth-child(4){transition-delay:.15s}#drawer.open a:nth-child(5){transition-delay:.2s}#drawer.open a:nth-child(6){transition-delay:.25s}
 #drawer a{color:#e9c98a!important;text-shadow:0 1px 8px #000c}#drawer a:hover,#drawer a:active{background:rgba(216,184,120,.14)!important}.fsym{color:#e8a9b8;margin-left:4px;font-size:.85em}
+
+/* table areas: arch frames */
+#spots,#spotsT{grid-template-columns:1fr 1fr;gap:18px 10px;margin-bottom:6px}
+#spots .pick,#spotsT .pick{background:none;border:0;box-shadow:none;padding:0;text-align:center;overflow:visible;-webkit-tap-highlight-color:transparent}
+#spots .pick img,#spotsT .pick img{width:104px;height:122px;aspect-ratio:auto;margin:0 auto 8px;border-radius:52px 52px 8px 8px;border:1px solid #d8b87866;box-shadow:0 6px 18px -8px #000;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .4s,filter .5s;filter:saturate(.85)}
+#spots .pick:hover img,#spotsT .pick:hover img{transform:translateY(-2px)}
+#spots .pick b,#spotsT .pick b{font:500 17px/1.2 "Cormorant Garamond",Cardo,serif}
+#spots .pick span,#spotsT .pick span{font-size:12px;margin-top:2px}
+#spots .pick[aria-pressed=true],#spotsT .pick[aria-pressed=true]{border:0;box-shadow:none}
+#spots .pick[aria-pressed=true] img,#spotsT .pick[aria-pressed=true] img{border-color:#d8b878;box-shadow:0 0 0 3px #0e0d0c,0 0 0 4px #d8b878,0 10px 24px -8px #d8b87866;filter:none;transform:translateY(-2px)}
+#spots .pick[aria-pressed=true] b,#spotsT .pick[aria-pressed=true] b{color:#d8b878}
 @media (prefers-reduced-motion:reduce){#drawer,#drawer a,#burger i{transition:opacity .01s}}
 /* seasonal banner */
 .season{margin:6px 0 26px;padding:22px 20px;border:1px solid #e7b9bd66;border-radius:14px;background:linear-gradient(160deg,#16231b,#0f1a13);text-align:center;opacity:0;transform:translateY(12px);animation:rise 1.1s cubic-bezier(.22,1,.36,1) forwards .2s}
@@ -298,7 +309,7 @@ footer{margin-top:40px;font-size:13px;color:#8d8472;text-align:center;padding-bo
 <h1 class="wm" aria-label="Maison du café"><span class="l1">Maison du café</span></h1>
 <p class="kick">Café · Pâtisserie · Bistro</p>
 <p class="greet" id="greet" aria-label="Greeting"></p>
-<nav class="hb" aria-label="Main actions"><a class="hbtn first" href="#menu-preview" data-s>Explore the menu</a><a class="hbtn" href="#fleurs">Fleur ⚜ Paradis</a><a class="hbtn" href="#find">Find us</a></nav>
+<nav class="hb" aria-label="Main actions"><a class="hbtn first" href="menu.html">Explore the menu</a><a class="hbtn" href="#fleurs">Fleur ⚜ Paradis</a><a class="hbtn" href="#find">Find us</a></nav>
 <p class="status" id="status"></p></div>
 <a class="scrollcue" href="#story" data-s aria-label="Scroll down"><i></i></a></header>
 
@@ -327,7 +338,7 @@ footer{margin-top:40px;font-size:13px;color:#8d8472;text-align:center;padding-bo
 
 <section id="table" class="view" hidden><nav class="topbar"><a href="#home">← Home</a></nav><div class="wrap">
 <h1 class="title script">Choose your table</h1><p class="lead">Where would you like to linger?</p>
-<div class="pics" id="spots"></div>
+<h2 class="areah">Inside</h2><div class="pics" id="spots"></div><h2 class="areah">On the terrace</h2><div class="pics" id="spotsT"></div>
 <form class="req" data-kind="table"><div class="two"><label>Date<input type="date" name="date" required></label><label>Time<input type="time" name="time" min="08:00" max="21:30" required></label></div><div class="two"><label>Guests<input type="number" name="guests" min="1" max="30" value="2" required></label><label>Your name<input name="who" autocomplete="name" required></label></div>
 <p class="chips"><button type="button" data-add="Flowers from Fleur Paradis waiting at the table" aria-pressed="false">Flowers waiting at your table</button></p>
 <button class="btn main">Send on WhatsApp</button><p class="note">This is a request. Your seat is a preference, and our team will confirm on WhatsApp.</p></form></div></section>
@@ -431,8 +442,9 @@ document.querySelectorAll('.wa').forEach(a=>{a.href=WA(a.dataset.msg);a.target='
 // pickers
 const choice={table:'No preference',celebration:''};
 function picks(box,kind,items){for(const[name,line,img]of items){const b=$('button','pick'),i=$('img');b.type='button';i.src=img;if(img==='fp-stem.jpg')i.style.objectPosition='top';i.alt='';b.append(i,$('b','',name),$('span','',line));b.setAttribute('aria-pressed','false');
- b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';id(box).querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',!was);choice[kind]=was?(kind==='table'?'No preference':''):name};id(box).append(b)}}
-picks('spots','table',[['Velvet booth','Curved and cosy','tb-booth.jpg'],['Library nook','Books and quiet','tb-library.jpg'],['By the glass','Light and flowers','tb-window.jpg'],['Croissant lamps','Near the pastry','tb-counter.jpg']]);
+ b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';b.closest('section').querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',!was);choice[kind]=was?(kind==='table'?'No preference':''):name};id(box).append(b)}}
+picks('spots','table',[['Velvet booth','Curved and cosy','tb-booth.jpg'],['Library nook','Books and quiet','tb-library.jpg'],['Window bar','High stools and sun','tb-window.jpg'],['Sunny corner','Bright and airy','tb-corner.jpg'],['Café tables','Easy and relaxed','tb-cafe.jpg'],['Croissant lamps','Near the pastry','tb-counter.jpg']]);
+picks('spotsT','table',[['Under the umbrellas','Fringe, sun and shade','tb-terrace.jpg'],['Lantern garden','Greenery and lamps','tb-garden.jpg'],['By the Maison wall','Blue, gold and open air','tb-maison.jpg']]);
 for(const n of ['Birthday','Anniversary','Proposal','Just because']){const b=$('button','',n);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';id('packs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',!was);choice.celebration=was?'':n};id('packs').append(b)}
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(new Date());
