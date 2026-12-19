@@ -17,12 +17,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .row{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px}
 .row img{width:36px;height:36px;border-radius:50%;flex:none}
 #nav{flex:1;display:flex;justify-content:center;gap:2px;min-width:0}
-#nav button{border:0;font-weight:500;font-size:13px;padding:9px;white-space:nowrap}
+#nav button{border:0;font-weight:500;font-size:13px;padding:11px 9px;white-space:nowrap}
 #nav button[aria-pressed=true]{background:var(--fill);color:var(--on)}
 #fbtn{font-size:13px}
 .sub{padding-top:0}
 #jump{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
-#jump button{font:italic 15px Cardo,serif;white-space:nowrap;border-color:var(--soft);padding:4px 12px}
+#jump button{font:italic 15px Cardo,serif;white-space:nowrap;border-color:var(--soft);padding:9px 13px}
 #mode{flex:none;width:34px;height:34px;padding:0}
 .hello{text-align:center;margin:10px 0 0;font:italic 15px Cardo,serif;color:var(--mute)}
 .kind{text-align:center;margin:0;color:var(--gold);font-size:11px;letter-spacing:.25em;text-transform:uppercase}
@@ -45,7 +45,7 @@ h3{margin:0;font:500 15.5px "DM Sans",sans-serif}.big h3{font:700 20px Cardo,ser
 .d{margin:3px 0;font:italic 16px/1.4 Cardo,serif;color:var(--mute)}
 .m{font-size:12px;color:var(--gold)}
 .chef{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--fill);color:var(--on);border-radius:3px;padding:2px 7px;margin-bottom:5px}
-.add{margin-top:8px;font-size:13px;padding:5px 12px}
+.add{margin-top:8px;font-size:13px;padding:9px 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .grid article{flex-direction:column;gap:2px;padding:10px 0}.grid h3{font-size:14px}
 .grid .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
@@ -69,7 +69,7 @@ h4{font:italic 19px Cardo,serif;margin:18px 0 0;color:var(--gold)}
 .mine{background:var(--card);border:2px solid var(--fill);border-radius:14px;padding:4px 14px 8px}
 .extra{margin-top:28px;background:var(--band);border:1px dashed var(--line);border-radius:14px;padding:4px 14px 8px}
 .tag{font:500 12px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 2px}
-.line.sug button{width:auto;height:auto;padding:7px 12px;white-space:nowrap}
+.line.sug button{width:auto;height:auto;padding:11px 14px;white-space:nowrap}
 .mine .line:last-child,.extra .line:last-child{border:0}
 :root[data-theme="noir"]{--bg:#0e0d0c;--card:#17130f;--ink:#efe6d5;--gold:#d8b878;--line:#6f5a33;--soft:#d8b87833;--mute:#bfb49c;--fill:#d8b878;--on:#0e0d0c;--warn:#2a2316;--band:#17130f;--stripe:#3d3321;--awn:#d8b878;color-scheme:dark}
 :root[data-theme="noir"] .masthead .script,:root[data-theme="noir"] h2,:root[data-theme="noir"] h3{color:#efe6d5}
@@ -90,7 +90,7 @@ article img.ph{cursor:default;object-fit:contain;border:1px solid var(--soft)}
 :root[data-theme="blue"]{--stripe:#8fa8d0}:root[data-theme="dark"]{--stripe:#2c3c66}:root[data-theme="paris"]{--stripe:#c98d93}
 .stripes{height:34px;background:repeating-linear-gradient(90deg,transparent 0 17px,var(--stripe) 17px 51px,transparent 51px 68px);background-position:center top;opacity:.75}
 section>h2{border-block:3px double var(--stripe);padding:6px 0}
-#nav button{font-weight:700;font-size:12.5px;padding:8px 6px}#nav{gap:0;overflow:hidden}.row:first-child{gap:4px;padding-inline:8px}.row:first-child img{width:30px;height:30px}#fbtn{padding:5px 9px;font-size:11.5px;line-height:1.15;max-width:84px;white-space:normal;text-align:center;flex:none}
+#nav button{font-weight:700;font-size:12.5px;padding:11px 6px}#nav{gap:0;overflow:hidden}.row:first-child{gap:4px;padding-inline:8px}.row:first-child img{width:30px;height:30px}#fbtn{padding:5px 9px;font-size:11.5px;line-height:1.15;max-width:84px;white-space:normal;text-align:center;flex:none}
 .vg{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid currentColor;border-radius:50%;font:700 8.5px "DM Sans",sans-serif;font-style:normal;color:var(--gold);margin-left:6px;vertical-align:2px}
 #done{background:#4a6fa5;border-color:#4a6fa5;color:#fff;font-weight:500;margin-right:8px}
 #toast{position:fixed;top:calc(var(--top) + 8px);left:50%;transform:translateX(-50%);z-index:6;background:var(--fill);color:var(--on);border-radius:99px;padding:6px 14px;font-size:13px;white-space:nowrap}
@@ -134,6 +134,7 @@ article.picked{outline:none;animation:none;box-shadow:0 0 0 8px var(--card),0 0 
 .pair button{font:12px "DM Sans",sans-serif;padding:2px 9px;margin-left:6px}
 .tell{margin:8px 8px 0 0;font:italic 14px Cardo,serif;padding:4px 12px;border-style:dashed}.tale{font:18px/1.6 Cardo,serif}.stem{display:block;margin:10px 0 4px;font-size:13px}
 @media (max-width:350px){#nav button{font-size:11px;padding:8px 4px}#fbtn{font-size:10.5px;padding:5px 7px;max-width:72px}}
+.pair button{padding:9px 13px}#mode{min-width:40px;min-height:40px}.tell{padding:10px 14px}footer a{display:inline-block;padding:10px 6px}
 </style></head><body>
 <div id="top"><div class="row"><a href="index.html" aria-label="Maison du café home" style="display:flex"><img src="emblem.png" alt="Maison du café"></a><nav id="nav" aria-label="Menus"></nav><button id="fbtn" type="button" aria-expanded="false">Diet &amp; allergens</button></div>
 <div class="row sub"><div id="jump"></div><button id="mode" type="button" aria-label="Change colour theme">◐</button></div></div>
@@ -205,7 +206,7 @@ function showList(){
  const more=ideas(),extra=$('div','extra');
  if(more.length){extra.append($('p','tag','Not added yet · you may also like'));box.append(extra)}
  for(const[title,keys]of more){extra.append($('h4','',title));
-  for(const k of keys){const i=all[k],l=$('div','line sug');let pic;pic=$('img');pic.src=i.photo||'emblem.png';pic.alt='';
+  for(const k of keys){const i=all[k],l=$('div','line sug');let pic;pic=$('img');pic.src=i.photo||'emblem.png';pic.alt='';pic.width=52;pic.height=52;
    const a=btn('','+ Add',()=>{const y=box.scrollTop;change(k,1);showList();box.scrollTop=y});a.setAttribute('aria-label','Add '+i.name);l.append(pic,$('span','',i.name),a);extra.append(l)}}
  const stem=btn('stem','',()=>{wantStem=!wantStem;save('maison-stem',wantStem);const y=box.scrollTop;showList();box.scrollTop=y});stem.textContent=wantStem?'✓ A single stem, please (tap to remove)':'🌷 Add a single stem from Fleur Paradis';stem.setAttribute('aria-pressed',wantStem);mine.append(stem);
  const r=$('p');r.append(btn('','Back to menu',close),' ',btn('','Clear list',()=>{list={};wantStem=false;save('maison-stem',false);save('maison-list',list);bar();close()}));box.append(r);open()}
@@ -217,7 +218,7 @@ function story(i){const box=id('box');box.textContent='';if(i.photo){const g=$('
 function detail(i){const box=id('box');box.textContent='';const g=$('img');g.src=i.photo;g.alt=i.name;box.append(g,$('h2','',i.name));if(i.desc)box.append($('p','note',i.desc));box.append(btn('','Close',close));open()}
 function card(i,k,compact){
  const S=DATA.settings,big=S.largeCards&&!compact&&i.photo&&(i.favourite||(S.chefPicks&&i.chef)),a=$('article',(big?'big ':'')+(i.soldOut?'out':'')),t=$('div','t'),h=$('div','h');if(k)a.dataset.k=k;
- if(!compact){const g=$('img',i.photo?'':'ph');g.src=i.photo||'emblem.png';g.alt=i.photo?i.name:'';g.loading='lazy';if(i.photo)g.onclick=()=>detail(i);a.append(g)}
+ if(!compact){const g=$('img',i.photo?'':'ph');g.src=i.photo||'emblem.png';g.alt=i.photo?i.name:'';g.width=84;g.height=84;g.loading='lazy';g.decoding='async';if(i.photo)g.onclick=()=>detail(i);a.append(g)}
  if(S.chefPicks&&i.chef)t.append($('span','chef',"Chef's recommendation"));
  h.append($('h3','',i.name+(i.favourite?' ⚜':'')));if(!compact)h.append($('span','pr',i.price));t.append(h);
  if(i.soldOut)t.append($('div','m','Back soon'));
